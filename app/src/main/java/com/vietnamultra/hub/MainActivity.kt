@@ -265,9 +265,10 @@ class MainActivity : AppCompatActivity() {
     /** Những trang được mở ngay trong app (đăng nhập Discord/Steam, Synstack). */
     private fun isInternal(uri: Uri): Boolean {
         val host = uri.host?.lowercase() ?: return false
-        return host == "synstack.gg" || host.endsWith(".synstack.gg") ||
+        return host == "synstack.gg" ||
+                    host == "sequencemods.com" || host.endsWith(".sequencemods.com") ||host.endsWith(".synstack.gg") ||
             host == "discord.com" || host.endsWith(".discord.com") || host == "discordapp.com" ||
-            host == "steamcommunity.com" || host.endsWith(".steamcommunity.com") ||
+            host == "steamcommunity.com" ||host.endsWith(".steamcommunity.com") ||
             host == "checkout.stripe.com" || host.endsWith(".stripe.com") || host.endsWith("paypal.com")
     }
 
