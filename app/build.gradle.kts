@@ -11,15 +11,27 @@ android {
         applicationId = "com.vietnamultra.hub"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    // Khoá ký cố định: mọi bản build đều cùng chữ ký nên cài đè lên bản cũ được
+    signingConfigs {
+        create("vnultra") {
+            storeFile = file("vnultra.jks")
+            storePassword = "vnultra123"
+            keyAlias = "vnultra"
+            keyPassword = "vnultra123"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Ký bằng debug key để cài được ngay (app dùng cá nhân, không đưa lên Play Store)
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("vnultra")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("vnultra")
         }
     }
     compileOptions {

@@ -123,14 +123,14 @@ class MainActivity : AppCompatActivity() {
         val deepLink = intent?.data?.toString()
         when {
             savedInstanceState != null && web.restoreState(savedInstanceState) != null -> Unit
-            deepLink != null && deepLink.startsWith("$HOST/") -> web.loadUrl(deepLink)
+            deepLink != null && deepLink.startsWith("https://") -> web.loadUrl(deepLink)
             else -> web.loadUrl(baseUrl)
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.data?.toString()?.let { if (it.startsWith("$HOST/")) web.loadUrl(it) }
+        intent.data?.toString()?.let { if (it.startsWith("https://")) web.loadUrl(it) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -262,37 +262,39 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Những trang được mở ngay trong app (đăng nhập Discord/Steam, Synstack). */
-    private fun isInternal(uri: Uri): Boolean {
+    /**
+     * Mọi trang web đều mở ngay trong app (để đăng nhập Discord / email đi qua các tên miền
+     * trung gian như sequencemods.com mà phiên vẫn nằm trong app). Chỉ vài trang dưới đây
+     * mới đẩy sang app khác / trình duyệt.
+     */
+    private fun isExternalOnly(uri: Uri): Boolean {
         val host = uri.host?.lowercase() ?: return false
-        return host == "synstack.gg" ||
-                    host == "sequencemods.com" || host.endsWith(".sequencemods.com") ||host.endsWith(".synstack.gg") ||
-            host == "discord.com" || host.endsWith(".discord.com") || host == "discordapp.com" ||
-            host == "steamcommunity.com" ||host.endsWith(".steamcommunity.com") ||
-            host == "checkout.stripe.com" || host.endsWith(".stripe.com") || host.endsWith("paypal.com")
+        fun h(d: String) = host == d || host.endsWith(".$d")
+        return h("discord.gg") || h("youtube.com") || h("youtu.be") || h("play.google.com") ||
+            h("facebook.com") || h("tiktok.com") || h("vietnamultra.com") ||
+            (h("discord.com") && (uri.path ?: "").startsWith("/invite"))
     }
 
     private fun handleUrl(view: WebView, uri: Uri): Boolean {
         val scheme = uri.scheme?.lowercase()
         if (scheme == "http" || scheme == "https") {
-            if (isInternal(uri)) return false
+            if (!isExternalOnly(uri)) return false
             openExternal(uri)
             return true
         }
         if (scheme == "intent") {
-            try {
-                val i = Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME)
-                startActivity(i)
-            } catch (e: Exception) {
-                val fallback = try {
-                    Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME).getStringExtra("browser_fallback_url")
-                } catch (_: Exception) { null }
-                fallback?.let { view.loadUrl(it) }
+            // Trang đăng nhập Discord hay cố mở app Discord -> giữ lại trong app bằng link dự phòng
+            val parsed = try { Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME) } catch (_: Exception) { null }
+            val fallback = parsed?.getStringExtra("browser_fallback_url")
+            when {
+                fallback != null -> view.loadUrl(fallback)
+                parsed != null -> try { startActivity(parsed) } catch (_: Exception) { }
             }
             return true
         }
+        if (scheme == "discord") return true // không nhảy sang app Discord giữa lúc đăng nhập
         if (scheme == "blob" || scheme == "data" || scheme == "javascript" || scheme == "about") return false
-        openExternal(uri) // mailto:, discord:, steam:, ...
+        openExternal(uri) // mailto:, steam:, ...
         return true
     }
 

@@ -31,10 +31,12 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:host="synstack.gg"
-                    android:pathPrefix="/owner-hub"
-                    android:scheme="https" />
+                <data android:scheme="https" />
+                <data android:host="synstack.gg" />
+                <data android:pathPrefix="/owner-hub" />
+                <data android:pathPrefix="/api/auth" />
+                <data android:pathPrefix="/login" />
+                <data android:pathPrefix="/console" />
             </intent-filter>
         </activity>
     </application>
