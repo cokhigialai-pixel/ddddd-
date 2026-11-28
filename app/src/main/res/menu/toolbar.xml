@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/act_search" android:icon="@drawable/ic_search" android:title="Tìm trang / cài đặt" app:showAsAction="always"/>
+    <item android:id="@+id/act_refresh" android:icon="@drawable/ic_refresh" android:title="Tải lại" app:showAsAction="always"/>
+    <item android:id="@+id/act_browser" android:title="Mở bằng trình duyệt" app:showAsAction="never"/>
+    <item android:id="@+id/act_copy" android:title="Sao chép link trang này" app:showAsAction="never"/>
+    <item android:id="@+id/act_textsize" android:title="Cỡ chữ" app:showAsAction="never"/>
+    <item android:id="@+id/act_server" android:title="Đổi server ID" app:showAsAction="never"/>
+    <item android:id="@+id/act_logout" android:title="Đăng xuất (xoá phiên)" app:showAsAction="never"/>
+</menu>

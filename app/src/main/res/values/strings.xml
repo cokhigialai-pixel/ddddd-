@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VN Ultra Hub</string>
+    <string name="open_drawer">Mở menu</string>
+    <string name="close_drawer">Đóng menu</string>
+</resources>

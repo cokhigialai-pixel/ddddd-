@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/bn_home" android:icon="@drawable/ic_home" android:title="Tổng quan"/>
+    <item android:id="@+id/bn_players" android:icon="@drawable/ic_people" android:title="Người chơi"/>
+    <item android:id="@+id/bn_rcon" android:icon="@drawable/ic_code" android:title="RCON"/>
+    <item android:id="@+id/bn_server" android:icon="@drawable/ic_delete" android:title="Xoá xác"/>
+    <item android:id="@+id/bn_more" android:icon="@drawable/ic_menu" android:title="Tất cả"/>
+</menu>
